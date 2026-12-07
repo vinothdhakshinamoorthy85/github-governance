@@ -1,0 +1,29 @@
+name: GitGovernance
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  governance:
+    name: Validate governance policy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install GitGovernance
+        run: npm install
+
+      - name: Validate PR title and branch
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          HEAD_BRANCH: ${{ github.head_ref }}
+        run: npx gitgovernance validate --message "$PR_TITLE" --branch "$HEAD_BRANCH"

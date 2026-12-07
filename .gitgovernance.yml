@@ -1,0 +1,21 @@
+mode: advisory
+protectedBranches:
+  - main
+  - master
+allowedBranchPrefixes:
+  - feature/
+  - bugfix/
+  - hotfix/
+  - release/
+commitTypes:
+  - feat
+  - fix
+  - refactor
+  - docs
+  - test
+  - chore
+  - ci
+  - perf
+requireBreakingChangeMarker: false
+chorePatchRelease: true
+mergeStrategy: squash

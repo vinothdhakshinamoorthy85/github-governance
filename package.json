@@ -1,0 +1,68 @@
+{
+  "name": "gitgovernance",
+  "version": "1.0.0",
+  "description": "A Node.js Git governance library and CLI for Conventional Commits, branch validation, SemVer automation, and Release Please integration.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "gitgovernance": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    ".gitgovernance.yml",
+    ".commitlintrc.json",
+    "release-please-config.json",
+    ".github/workflows"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "tsx --test tests/**/*.test.ts",
+    "lint": "eslint src tests",
+    "format": "prettier --write \"{src,tests}/**/*.ts\" README.md package.json",
+    "check": "npm run build && npm test && npm run lint"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vinothdhakshinamoorthy85/github-governance.git"
+  },
+  "keywords": [
+    "git",
+    "governance",
+    "conventional-commits",
+    "semantic-versioning",
+    "release-please",
+    "github-actions"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/vinothdhakshinamoorthy85/github-governance/issues"
+  },
+  "homepage": "https://github.com/vinothdhakshinamoorthy85/github-governance#readme",
+  "dependencies": {
+    "yaml": "^2.8.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@commitlint/cli": "^20.3.1",
+    "@commitlint/config-conventional": "^20.3.1",
+    "@types/node": "^22.15.30",
+    "eslint": "^9.39.2",
+    "prettier": "^3.7.4",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.50.1"
+  }
+}
